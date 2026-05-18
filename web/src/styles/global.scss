@@ -1,0 +1,86 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #app {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: linear-gradient(135deg, #f0f5f0 0%, #e8f5e9 30%, #f5faf5 60%, #e0f2f1 100%);
+  background-attachment: fixed;
+  color: var(--el-text-color-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: var(--el-color-primary);
+}
+
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.page-header {
+  margin-bottom: 24px;
+  h2 {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--el-text-color-primary);
+    margin-bottom: 8px;
+  }
+  p {
+    color: var(--el-text-color-secondary);
+    font-size: 14px;
+  }
+}
+
+.el-card {
+  border-radius: 16px !important;
+  border: 1px solid rgba(16, 185, 129, 0.12) !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04) !important;
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 6px 28px rgba(16, 185, 129, 0.08) !important;
+    border-color: rgba(16, 185, 129, 0.25) !important;
+  }
+}
+
+.el-button--primary {
+  --el-button-bg-color: #10b981;
+  --el-button-border-color: #10b981;
+  --el-button-hover-bg-color: #34d399;
+  --el-button-hover-border-color: #34d399;
+  --el-button-active-bg-color: #059669;
+  --el-button-active-border-color: #059669;
+  border-radius: 10px;
+}
+
+.el-input__wrapper {
+  border-radius: 10px !important;
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.12) inset !important;
+}
+
+.el-table {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.el-menu {
+  border-right: none !important;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--el-text-color-primary);
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 3px solid var(--el-color-primary);
+}

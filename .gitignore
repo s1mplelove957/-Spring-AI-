@@ -1,0 +1,26 @@
+# Java / Maven
+server/target/
+*.class
+
+# Node / Vite
+web/node_modules/
+web/dist/
+
+# Logs
+*.log
+server-*.out.log
+server-*.err.log
+web/*.out.log
+web/*.err.log
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local environment files
+.env
+.env.*
+!.env.example
+

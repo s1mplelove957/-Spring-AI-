@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    username: root
+    password: root
+logging:
+  level:
+    com.library: debug
+
+ai:
+  deepseek:
+    api-key: "你的APIKEY"
+    base-url: https://api.deepseek.com
+    model: deepseek-v4-flash
+

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.library.mapper.LibSeatBookingMapper">
+    <resultMap id="SeatBookingWithSeatMap" type="java.util.Map">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="user_id" property="userId" jdbcType="BIGINT"/>
+        <result column="seat_id" property="seatId" jdbcType="BIGINT"/>
+        <result column="booking_date" property="bookingDate"/>
+        <result column="start_time" property="startTime"/>
+        <result column="end_time" property="endTime"/>
+        <result column="status" property="status" jdbcType="VARCHAR"/>
+        <result column="create_time" property="createTime"/>
+        <result column="seat_label" property="seatLabel" jdbcType="VARCHAR"/>
+        <result column="area" property="area" jdbcType="VARCHAR"/>
+        <result column="floor" property="floor" jdbcType="VARCHAR"/>
+        <result column="seat_status" property="seatStatus" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <select id="selectSeatBookingsWithSeatInfo" resultMap="SeatBookingWithSeatMap">
+        SELECT
+            sb.*,
+            s.seat_label,
+            s.area,
+            s.floor,
+            s.status AS seat_status
+        FROM lib_seat_booking sb
+        LEFT JOIN lib_seat s ON sb.seat_id = s.id
+        <where>
+            <if test="userId != null">
+                AND sb.user_id = #{userId}
+            </if>
+            <if test="status != null and status != ''">
+                AND sb.status = #{status}
+            </if>
+        </where>
+        ORDER BY sb.create_time DESC
+    </select>
+</mapper>

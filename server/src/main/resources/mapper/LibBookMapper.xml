@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.library.mapper.LibBookMapper">
+    <select id="searchByKeyword" resultType="com.library.entity.LibBook">
+        SELECT * FROM lib_book
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (title LIKE CONCAT('%', #{keyword}, '%') OR author LIKE CONCAT('%', #{keyword}, '%') OR isbn LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="clcCategory != null and clcCategory != ''">
+                AND clc_category = #{clcCategory}
+            </if>
+        </where>
+        ORDER BY borrower_count DESC
+    </select>
+</mapper>
